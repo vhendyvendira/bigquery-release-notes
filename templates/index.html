@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="background-decor"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database animate-pulse"></i>
+                </div>
+                <div>
+                    <h1>BigQuery Release Notes</h1>
+                    <p class="subtitle">Stay updated with Google Cloud BigQuery developments</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn btn-secondary btn-icon" title="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <button id="refresh-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-arrows-rotate" id="refresh-icon"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search and Filters Section -->
+        <section class="controls-panel card">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search release notes by keywords...">
+                <button id="clear-search" class="clear-btn" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Filter:</span>
+                <div class="filter-pills" id="filter-pills">
+                    <button class="pill active" data-type="all">All</button>
+                    <button class="pill" data-type="feature"><span class="badge feature"></span>Feature</button>
+                    <button class="pill" data-type="announcement"><span class="badge announcement"></span>Announcement</button>
+                    <button class="pill" data-type="issue"><span class="badge issue"></span>Issue</button>
+                    <button class="pill" data-type="deprecation"><span class="badge deprecation"></span>Deprecation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Feed / Contents -->
+        <main class="feed-container" id="feed-container">
+            <!-- Skeleton Loaders will be rendered here dynamically -->
+        </main>
+    </div>
+
+    <!-- Tweet Preview Modal -->
+    <div class="modal-overlay" id="tweet-modal" style="display: none;">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h2><i class="fa-brands fa-x-twitter"></i> Compose Post</h2>
+                <button class="close-modal-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="tweet-composer-card">
+                    <div class="composer-header">
+                        <div class="composer-avatar">BQ</div>
+                        <div class="composer-user">
+                            <span class="user-name">BigQuery Updates</span>
+                            <span class="user-handle">@BigQueryNotes</span>
+                        </div>
+                    </div>
+                    <textarea id="tweet-textarea" rows="5" maxlength="280"></textarea>
+                    <div class="char-counter-container">
+                        <span id="char-counter">0/280</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancel-tweet">Cancel</button>
+                    <button class="btn btn-twitter" id="send-tweet-btn">
+                        <i class="fa-brands fa-x-twitter"></i> Post to X
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
